@@ -1,0 +1,6 @@
+# 忽略 print-agent-node-win 的 node_modules
+print-agent-node-win/node_modules/
+
+# 忽略 print-frontend-web 的 node_modules
+print-frontend-web/node_modules/
+

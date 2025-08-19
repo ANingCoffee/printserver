@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "Gins Print Demo",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Upload",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/api/print/upload",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "print",
+            "upload"
+          ]
+        },
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Presign",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/print/files/{{fileId}}/presign",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "print",
+            "files",
+            "{{fileId}}",
+            "presign"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Create Job",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/print/jobs",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "print",
+            "jobs"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fileId\": \"{{fileId}}\",\n  \"fileName\": \"demo.pdf\",\n  \"printerId\": \"{{printerId}}\",\n  \"options\": {\n    \"copies\": 1,\n    \"sides\": \"one-sided\",\n    \"media\": \"iso_a4_210x297mm\",\n    \"print-quality\": 4,\n    \"color\": \"auto\"\n  }\n}"
+        }
+      }
+    },
+    {
+      "name": "Update Job (submitted)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/api/print/jobs/{{jobId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "print",
+            "jobs",
+            "{{jobId}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"submitted\",\n  \"ippJobId\": \"123\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Get Job",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/api/print/jobs/{{jobId}}",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "print",
+            "jobs",
+            "{{jobId}}"
+          ]
+        }
+      }
+    }
+  ]
+}

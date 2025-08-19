@@ -1,0 +1,25 @@
+{
+  "name": "win-print-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Windows IPP print agent for discovery & printing via a web app.",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "service:install": "node install-service.js",
+    "service:uninstall": "node install-service.js uninstall"
+  },
+  "dependencies": {
+    "bonjour": "^3.5.0",
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "ipp": "^2.0.1",
+    "node-fetch": "^3.3.2",
+    "uuid": "^9.0.1",
+    "dotenv": "^16.4.5"
+  },
+  "optionalDependencies": {
+    "node-windows": "0.1.14"
+  },
+  "type": "module"
+}
